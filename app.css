@@ -1,0 +1,9 @@
+.res-tile { background: var(--s2, #f1f5f9); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.res-tile span { font-size: 12px; color: var(--mut, #64748b); }
+.res-tile strong { font-size: 15px; color: var(--fg, #0f172a); }
+.res-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+@media (max-width: 640px) {
+  .intro { padding: 10px 0 8px; }
+  .intro h1 { font-size: 1.32rem; line-height: 1.2; }
+  .form { padding: 10px 14px 16px; gap: 12px; }
+}

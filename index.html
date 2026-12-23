@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-kit="solar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculadora de Energia Solar: Quantas Placas e Payback | Solar Claro</title>
+  <meta name="description" content="Calcule quantas placas solares você precisa pelo seu consumo em kWh, área de telhado, economia na conta de luz e tempo de retorno (payback).">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://ferramentasonline.site/solar/">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2B2D30">
+  <meta name="generator" content="Kit Claro 2.0.0">
+  <link rel="icon" href="/solar/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/cetrel/tokens.css?v=2.0.0">
+  <link rel="stylesheet" href="/kit.css?v=2.0.0">
+  <link rel="stylesheet" href="/solar/app.css?v=2.0.0">
+  <script src="/cetrel/cetrel.js?v=2.0.0" defer></script>
+  <script src="/kit.js?v=2.0.0" defer></script>
+  <script src="/solar/visual.js?v=2.0.0" defer></script>
+  <script src="/solar/app.js?v=2.0.0" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Solar Claro",
+    "url": "https://ferramentasonline.site/solar/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "pt-BR",
+    "description": "Calculadora gratuita de energia solar residencial: quantidade de placas fotovoltaicas por consumo em kWh, área de telhado e tempo de payback.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top no-print"><div class="wrap">
+  <a class="brand" href="/solar/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Solar Claro</span></a>
+  <nav aria-label="Navegação">
+    <a href="#guias">Guias</a>
+    <a href="/">Ferramentas</a>
+    <ct-theme-toggle></ct-theme-toggle>
+  </nav>
+</div></header>
+
+<main id="conteudo" class="wrap">
+  <div class="intro">
+    <h1>Calculadora de Energia Solar</h1>
+    <p>Descubra quantas placas solares atendem sua conta de luz, o espaço no telhado e em quanto tempo o investimento se paga.</p>
+  </div>
+
+  <section class="bench" id="calculadora" aria-label="Calculadora de energia solar">
+    <div class="bench-mode">
+      <ct-segmented id="modo" raised value="dim" label="Modo de cálculo">
+        <option value="dim">Placas e kWp</option>
+        <option value="payback">Tempo de retorno</option>
+      </ct-segmented>
+    </div>
+
+    <div class="bench-grid">
+      <div class="form">
+        <div id="panel-dim">
+          <div class="row2">
+            <ct-field id="s-kwh" label="Consumo médio mensal (kWh)" type="text" inputmode="decimal" placeholder="Ex.: 450"></ct-field>
+            <ct-select id="s-regiao" label="Região (horas de sol pleno)" value="5.1">
+              <option value="5.6">Nordeste (5,6 h/dia)</option>
+              <option value="5.4">Centro-Oeste (5,4 h/dia)</option>
+              <option value="5.1" selected>Sudeste (5,1 h/dia)</option>
+              <option value="5.0">Norte (5,0 h/dia)</option>
+              <option value="4.5">Sul (4,5 h/dia)</option>
+            </ct-select>
+          </div>
+          <div class="row2">
+            <ct-field id="s-mod" label="Potência da placa (W)" type="text" inputmode="decimal" value="550"></ct-field>
+            <ct-field id="s-tarifa" label="Tarifa de energia (R$/kWh)" type="text" inputmode="decimal" value="0,92"></ct-field>
+          </div>
+        </div>
+
+        <div id="panel-pay" hidden>
+          <div class="row2">
+            <ct-field id="p-invest" label="Investimento total (R$)" type="text" inputmode="decimal" placeholder="Ex.: 16.500"></ct-field>
+            <ct-field id="p-econ" label="Economia mensal (R$)" type="text" inputmode="decimal" placeholder="Ex.: 350"></ct-field>
+          </div>
+          <div class="row2">
+            <ct-field id="p-reaj" label="Reajuste anual da tarifa (%)" type="text" inputmode="decimal" value="6"></ct-field>
+          </div>
+        </div>
+
+        <div class="actions">
+          <ct-button id="btn-ex" variant="soft">Carregar exemplo</ct-button>
+          <ct-button id="btn-limpar" variant="ghost">Limpar</ct-button>
+        </div>
+      </div>
+
+      <div class="out" aria-live="polite" data-peek>
+        <div class="k-val" id="res-main">—</div>
+        <p class="k-note" id="res-sub">Informe seu consumo mensal médio em kWh para dimensionar o sistema.</p>
+        <div class="res-grid" id="res-grid"></div>
+        <div class="out-actions">
+          <ct-button id="btn-copy" variant="soft">Copiar resumo</ct-button>
+        </div>
+        <div class="fig" id="fig"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="guias">
+    <h2>Guias práticos sobre energia solar</h2>
+    <div class="cards">
+      <a class="card" href="/solar/quantas-placas-solares-preciso-por-consumo-kwh/">
+        <h3>Quantas placas solares preciso por consumo (kWh)</h3>
+        <p>Tabela pronta para contas de 250, 450, 700 e 1.000 kWh/mês usando módulos de 550 W.</p>
+      </a>
+      <a class="card" href="/solar/em-quanto-tempo-a-energia-solar-se-paga-payback/">
+        <h3>Em quanto tempo a energia solar se paga (payback)</h3>
+        <p>Como a tarifa, o Fio B e a irradiação regional influenciam o retorno em 3 a 5 anos.</p>
+      </a>
+      <a class="card" href="/solar/quanto-espaco-no-telhado-precisa-para-energia-solar/">
+        <h3>Quanto espaço no telhado precisa para placas solares</h3>
+        <p>Área em m², peso aproximado por módulo e cuidados com sombreamento e orientação.</p>
+      </a>
+      <a class="card" href="/solar/o-que-e-taxa-minima-e-lei-14300-na-energia-solar/">
+        <h3>O que é taxa mínima e Lei 14.300 na energia solar</h3>
+        <p>Por que a conta de luz não zera totalmente e como funciona a transição do Fio B.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Outras ferramentas de energia e casa</h2>
+    <div class="cards">
+      <a class="card" href="https://ferramentasonline.site/energia/"><h3>Calculadora de Energia</h3><p>Descubra quanto cada aparelho gasta em kWh e reais por mês.</p></a>
+      <a class="card" href="https://ferramentasonline.site/iluminacao/"><h3>Iluminação Clara</h3><p>Calcule lúmens e economia trocando lâmpadas por LED.</p></a>
+      <a class="card" href="https://ferramentasonline.site/btu/"><h3>BTU Claro</h3><p>Dimensione a potência certa de ar-condicionado para o ambiente.</p></a>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom no-print">
+  <div class="wrap"><div class="fine"><span>Solar Claro — Pré-dimensionamento informativo (PR 0,78 e referência de 85% de economia líquida na fatura). Solicite vistoria técnica de integrador homologado. Cálculo 100% local.</span></div></div>
+</footer>
+</body>
+</html>
