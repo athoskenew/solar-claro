@@ -13,7 +13,13 @@
 
   function num(el) {
     if (!el) return NaN;
-    var s = String(el.value || '').trim().replace(/\./g, '').replace(',', '.');
+    var s = String(el.value || '').trim();
+    if (!s) return NaN;
+    if (s.indexOf(',') !== -1) {
+      s = s.replace(/\./g, '').replace(',', '.');
+    } else if (/^\d{1,3}(\.\d{3})+$/.test(s)) {
+      s = s.replace(/\./g, '');
+    }
     var n = parseFloat(s);
     return isFinite(n) ? n : NaN;
   }
